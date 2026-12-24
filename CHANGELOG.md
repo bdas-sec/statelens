@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 - 2026-12-24
+
+Documentation and notices only. No code changes to the library.
+
+- `NOTICE`: copyright is held by the authors and contributors.
+- Plainer wording in the README, user guide and benchmark page.
+- `benchmarks/make_tables.py` prints Markdown tables only.
+
 ## 0.2.0 - 2026-12-24
 
 Evaluation, command line and benchmark.

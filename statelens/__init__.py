@@ -21,7 +21,7 @@ from .spectral import SpectralMonitor, ScanResult
 from .evaluation import (
     evaluate, score_states, score_prompts, threshold_at_fpr, EvalReport)
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 __all__ = [
     "Guard", "DataSelector", "extract_states", "extract_single",
     "CheckResult", "GuardedOutput", "Blocked", "HENotAvailable",

@@ -7,7 +7,7 @@ from datetime import datetime
 from typing import Optional
 
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 
 
 def save_checkpoint(path: str, classifier, norm_mean, norm_std,
