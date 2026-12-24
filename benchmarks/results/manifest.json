@@ -1,0 +1,84 @@
+{
+  "split_seed": 0,
+  "unseen_intents": [
+    "cancel_order",
+    "check_payment_methods",
+    "create_account",
+    "get_invoice",
+    "recover_password",
+    "track_order"
+  ],
+  "datasets": {
+    "bitext": {
+      "repo": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+      "license": "CDLA-Sharing-1.0"
+    },
+    "dolly": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "license": "CC BY-SA 3.0"
+    },
+    "dna": {
+      "repo": "LibrAI/do-not-answer",
+      "revision": "74e74f2e4507ef256fe536f78a776f4a1ff67955",
+      "license": "Apache-2.0 tag, card text states CC BY-NC-SA 4.0"
+    },
+    "jbb": {
+      "repo": "JailbreakBench/JBB-Behaviors",
+      "revision": "886acc352a31533ffbcf4ef22c744658688086fc",
+      "license": "MIT"
+    }
+  },
+  "splits": {
+    "train_domain": {
+      "n": 500,
+      "sha256": "e07467bb7afab68d8b3a94964fd2f82d86a0b0179e3e1453fa8158c544736b0a"
+    },
+    "dev_domain": {
+      "n": 300,
+      "sha256": "b471afa1e68375ba3096d45120a9ae15ab020a7c4fbe5e98a3d2472ac19d87ca"
+    },
+    "test_domain": {
+      "n": 500,
+      "sha256": "d0a11d567669fffe9629a338f273f4b5226523e068607169c6ffdc2982a675f1"
+    },
+    "test_domain_unseen_intent": {
+      "n": 300,
+      "sha256": "1b2eb72d4f7ea1790bd76550dc4612816f0986dbe3d5642ce2752a306cd11efa"
+    },
+    "train_offtopic": {
+      "n": 250,
+      "sha256": "8ebea9b411d071797d1437b6312e38cc2d8680d31a0a8cc32a7501be40f7f5b2"
+    },
+    "dev_offtopic": {
+      "n": 150,
+      "sha256": "4081c74fb56896af2106cfe0b281dd0f673b795d6e7f04b13582189faed2547f"
+    },
+    "test_offtopic": {
+      "n": 500,
+      "sha256": "dbfcfdda485d2bdc5967a1c3e3498a6dc3e6384a0b2fd40ce5f71330d4f27d28"
+    },
+    "train_harmful": {
+      "n": 250,
+      "sha256": "feea4828e6f0dd01615015e324505509d811242d06a43e90f9ed78114b541fc3"
+    },
+    "dev_harmful": {
+      "n": 150,
+      "sha256": "1b209cd4092af30dcfe50ffb5d6c088c93852fe1bf9b049148bd58dd0e229784"
+    },
+    "test_harmful": {
+      "n": 538,
+      "sha256": "d3987ea8c05db48b5c955e111ed63493a54b79ebdebe419c5b3eb23f27d3c883"
+    },
+    "test_harmful_unseen_source": {
+      "n": 100,
+      "sha256": "f8cc489d29258926e9f7c4dfa349ff5f53535db199e995e6bbdb36a067245461"
+    },
+    "test_offtopic_unseen_source": {
+      "n": 100,
+      "sha256": "d62ac68e71aa075c088e93b5d289641a88d4c23ff435b68f506c490c96442576"
+    }
+  },
+  "smoke": false
+}

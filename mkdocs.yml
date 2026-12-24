@@ -1,0 +1,31 @@
+site_name: StateLens
+site_description: A domain guardrail for LLMs, trained on your model's hidden states
+site_url: https://bdas-sec.github.io/statelens/
+repo_url: https://github.com/bdas-sec/statelens
+repo_name: bdas-sec/statelens
+edit_uri: edit/main/docs/
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+  palette:
+    - scheme: default
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - scheme: slate
+      toggle: {icon: material/brightness-4, name: Light mode}
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tasklist
+  - toc: {permalink: true}
+nav:
+  - Home: index.md
+  - User Guide: user-guide.md
+  - Reference:
+      - Command line: cli.md
+      - Python API: api-reference.md
+      - Building HE binaries: building-he-binaries.md
+  - Benchmark: benchmark.md

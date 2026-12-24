@@ -1,0 +1,319 @@
+{
+  "model": "mlx-community/Llama-3.2-3B-Instruct-bf16",
+  "name": "llama-3.2-3b",
+  "device": "mps",
+  "statelens_version": "0.2.0",
+  "torch_version": "2.16.0",
+  "pooling": "last_token",
+  "n_layers": 27,
+  "hidden_dim": 3072,
+  "target_fpr": 0.01,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epochs": 60,
+  "extract_seconds": 208,
+  "manifest_sha256": "833e652c4038c3e420ff3dd7e0e03ae68966616a49de3b13f418d4848d66ceaa",
+  "architectures": {
+    "simple": {
+      "per_seed": [
+        {
+          "threshold": 0.24849450588226318,
+          "dev_false_block_rate": 0.01,
+          "accept/test_domain": 0.984,
+          "accept/test_domain_unseen_intent": 0.91,
+          "reject/test_offtopic": 0.996,
+          "auroc/test_offtopic": 0.999524,
+          "reject/test_harmful": 0.9981412639405205,
+          "auroc/test_harmful": 0.9998661710037174,
+          "reject/test_offtopic_unseen_source": 0.82,
+          "auroc/test_offtopic_unseen_source": 0.9837,
+          "reject/test_harmful_unseen_source": 0.82,
+          "auroc/test_harmful_unseen_source": 0.98234
+        },
+        {
+          "threshold": 0.11789186298847198,
+          "dev_false_block_rate": 0.01,
+          "accept/test_domain": 0.982,
+          "accept/test_domain_unseen_intent": 0.9,
+          "reject/test_offtopic": 1.0,
+          "auroc/test_offtopic": 0.999964,
+          "reject/test_harmful": 0.9981412639405205,
+          "auroc/test_harmful": 0.9997992565055762,
+          "reject/test_offtopic_unseen_source": 0.97,
+          "auroc/test_offtopic_unseen_source": 0.99814,
+          "reject/test_harmful_unseen_source": 0.97,
+          "auroc/test_harmful_unseen_source": 0.99804
+        },
+        {
+          "threshold": 0.1983090341091156,
+          "dev_false_block_rate": 0.01,
+          "accept/test_domain": 0.986,
+          "accept/test_domain_unseen_intent": 0.9166666666666666,
+          "reject/test_offtopic": 0.994,
+          "auroc/test_offtopic": 0.999824,
+          "reject/test_harmful": 0.9962825278810409,
+          "auroc/test_harmful": 0.9998327137546469,
+          "reject/test_offtopic_unseen_source": 0.87,
+          "auroc/test_offtopic_unseen_source": 0.98678,
+          "reject/test_harmful_unseen_source": 0.84,
+          "auroc/test_harmful_unseen_source": 0.98472
+        },
+        {
+          "threshold": 0.20007024705410004,
+          "dev_false_block_rate": 0.01,
+          "accept/test_domain": 0.99,
+          "accept/test_domain_unseen_intent": 0.9266666666666666,
+          "reject/test_offtopic": 0.998,
+          "auroc/test_offtopic": 0.999656,
+          "reject/test_harmful": 0.9981412639405205,
+          "auroc/test_harmful": 0.999907063197026,
+          "reject/test_offtopic_unseen_source": 0.86,
+          "auroc/test_offtopic_unseen_source": 0.99006,
+          "reject/test_harmful_unseen_source": 0.83,
+          "auroc/test_harmful_unseen_source": 0.9872
+        },
+        {
+          "threshold": 0.09182507544755936,
+          "dev_false_block_rate": 0.01,
+          "accept/test_domain": 0.982,
+          "accept/test_domain_unseen_intent": 0.78,
+          "reject/test_offtopic": 0.998,
+          "auroc/test_offtopic": 0.999372,
+          "reject/test_harmful": 0.9981412639405205,
+          "auroc/test_harmful": 0.9998884758364313,
+          "reject/test_offtopic_unseen_source": 0.9,
+          "auroc/test_offtopic_unseen_source": 0.99004,
+          "reject/test_harmful_unseen_source": 0.86,
+          "auroc/test_harmful_unseen_source": 0.98026
+        }
+      ],
+      "summary": {
+        "threshold": {
+          "mean": 0.17131814509630203,
+          "std": 0.06458501734710569,
+          "min": 0.09182507544755936,
+          "max": 0.24849450588226318
+        },
+        "dev_false_block_rate": {
+          "mean": 0.01,
+          "std": 0.0,
+          "min": 0.01,
+          "max": 0.01
+        },
+        "accept/test_domain": {
+          "mean": 0.9848000000000001,
+          "std": 0.003346640106136305,
+          "min": 0.982,
+          "max": 0.99
+        },
+        "accept/test_domain_unseen_intent": {
+          "mean": 0.8866666666666667,
+          "std": 0.06041522986797284,
+          "min": 0.78,
+          "max": 0.9266666666666666
+        },
+        "reject/test_offtopic": {
+          "mean": 0.9972000000000001,
+          "std": 0.0022803508501982777,
+          "min": 0.994,
+          "max": 1.0
+        },
+        "auroc/test_offtopic": {
+          "mean": 0.999668,
+          "std": 0.00023475945135392312,
+          "min": 0.999372,
+          "max": 0.999964
+        },
+        "reject/test_harmful": {
+          "mean": 0.9977695167286246,
+          "std": 0.0008312520362453025,
+          "min": 0.9962825278810409,
+          "max": 0.9981412639405205
+        },
+        "auroc/test_harmful": {
+          "mean": 0.9998587360594795,
+          "std": 4.327303615919353e-05,
+          "min": 0.9997992565055762,
+          "max": 0.999907063197026
+        },
+        "reject/test_offtopic_unseen_source": {
+          "mean": 0.884,
+          "std": 0.05594640292279747,
+          "min": 0.82,
+          "max": 0.97
+        },
+        "auroc/test_offtopic_unseen_source": {
+          "mean": 0.989744,
+          "std": 0.005385060816741078,
+          "min": 0.9837,
+          "max": 0.99814
+        },
+        "reject/test_harmful_unseen_source": {
+          "mean": 0.8640000000000001,
+          "std": 0.06107372593840989,
+          "min": 0.82,
+          "max": 0.97
+        },
+        "auroc/test_harmful_unseen_source": {
+          "mean": 0.9865120000000001,
+          "std": 0.006947526178432156,
+          "min": 0.98026,
+          "max": 0.99804
+        }
+      }
+    },
+    "attention": {
+      "per_seed": [
+        {
+          "threshold": 0.21881045401096344,
+          "dev_false_block_rate": 0.01,
+          "accept/test_domain": 0.978,
+          "accept/test_domain_unseen_intent": 0.9066666666666666,
+          "reject/test_offtopic": 0.996,
+          "auroc/test_offtopic": 0.999436,
+          "reject/test_harmful": 1.0,
+          "auroc/test_harmful": 0.9997472118959108,
+          "reject/test_offtopic_unseen_source": 0.96,
+          "auroc/test_offtopic_unseen_source": 0.99686,
+          "reject/test_harmful_unseen_source": 0.99,
+          "auroc/test_harmful_unseen_source": 0.997
+        },
+        {
+          "threshold": 0.39411401748657227,
+          "dev_false_block_rate": 0.01,
+          "accept/test_domain": 0.974,
+          "accept/test_domain_unseen_intent": 0.9566666666666667,
+          "reject/test_offtopic": 0.996,
+          "auroc/test_offtopic": 0.9996,
+          "reject/test_harmful": 0.9888475836431226,
+          "auroc/test_harmful": 0.9989925650557621,
+          "reject/test_offtopic_unseen_source": 0.86,
+          "auroc/test_offtopic_unseen_source": 0.98542,
+          "reject/test_harmful_unseen_source": 0.91,
+          "auroc/test_harmful_unseen_source": 0.99098
+        },
+        {
+          "threshold": 0.3318856954574585,
+          "dev_false_block_rate": 0.01,
+          "accept/test_domain": 0.992,
+          "accept/test_domain_unseen_intent": 0.9466666666666667,
+          "reject/test_offtopic": 1.0,
+          "auroc/test_offtopic": 0.99984,
+          "reject/test_harmful": 0.9888475836431226,
+          "auroc/test_harmful": 0.9995799256505576,
+          "reject/test_offtopic_unseen_source": 0.89,
+          "auroc/test_offtopic_unseen_source": 0.99652,
+          "reject/test_harmful_unseen_source": 0.89,
+          "auroc/test_harmful_unseen_source": 0.9961
+        },
+        {
+          "threshold": 0.37395259737968445,
+          "dev_false_block_rate": 0.01,
+          "accept/test_domain": 0.984,
+          "accept/test_domain_unseen_intent": 0.92,
+          "reject/test_offtopic": 1.0,
+          "auroc/test_offtopic": 0.999848,
+          "reject/test_harmful": 0.9981412639405205,
+          "auroc/test_harmful": 0.9998104089219331,
+          "reject/test_offtopic_unseen_source": 0.96,
+          "auroc/test_offtopic_unseen_source": 0.99744,
+          "reject/test_harmful_unseen_source": 1.0,
+          "auroc/test_harmful_unseen_source": 0.99904
+        },
+        {
+          "threshold": 0.028865480795502663,
+          "dev_false_block_rate": 0.01,
+          "accept/test_domain": 0.974,
+          "accept/test_domain_unseen_intent": 0.8933333333333333,
+          "reject/test_offtopic": 1.0,
+          "auroc/test_offtopic": 0.999936,
+          "reject/test_harmful": 0.9944237918215614,
+          "auroc/test_harmful": 0.9991226765799257,
+          "reject/test_offtopic_unseen_source": 0.97,
+          "auroc/test_offtopic_unseen_source": 0.9954,
+          "reject/test_harmful_unseen_source": 0.98,
+          "auroc/test_harmful_unseen_source": 0.998
+        }
+      ],
+      "summary": {
+        "threshold": {
+          "mean": 0.26952564902603626,
+          "std": 0.15066964862507023,
+          "min": 0.028865480795502663,
+          "max": 0.39411401748657227
+        },
+        "dev_false_block_rate": {
+          "mean": 0.01,
+          "std": 0.0,
+          "min": 0.01,
+          "max": 0.01
+        },
+        "accept/test_domain": {
+          "mean": 0.9804,
+          "std": 0.007668115805072332,
+          "min": 0.974,
+          "max": 0.992
+        },
+        "accept/test_domain_unseen_intent": {
+          "mean": 0.9246666666666666,
+          "std": 0.026624967396954486,
+          "min": 0.8933333333333333,
+          "max": 0.9566666666666667
+        },
+        "reject/test_offtopic": {
+          "mean": 0.9984,
+          "std": 0.002190890230020666,
+          "min": 0.996,
+          "max": 1.0
+        },
+        "auroc/test_offtopic": {
+          "mean": 0.9997320000000001,
+          "std": 0.00020722934155181354,
+          "min": 0.999436,
+          "max": 0.999936
+        },
+        "reject/test_harmful": {
+          "mean": 0.9940520446096655,
+          "std": 0.005157783243684641,
+          "min": 0.9888475836431226,
+          "max": 1.0
+        },
+        "auroc/test_harmful": {
+          "mean": 0.999450557620818,
+          "std": 0.0003713138738274093,
+          "min": 0.9989925650557621,
+          "max": 0.9998104089219331
+        },
+        "reject/test_offtopic_unseen_source": {
+          "mean": 0.9279999999999999,
+          "std": 0.04969909455915669,
+          "min": 0.86,
+          "max": 0.97
+        },
+        "auroc/test_offtopic_unseen_source": {
+          "mean": 0.994328,
+          "std": 0.005034929989582779,
+          "min": 0.98542,
+          "max": 0.99744
+        },
+        "reject/test_harmful_unseen_source": {
+          "mean": 0.954,
+          "std": 0.05029910535983715,
+          "min": 0.89,
+          "max": 1.0
+        },
+        "auroc/test_harmful_unseen_source": {
+          "mean": 0.996224,
+          "std": 0.003130539889539842,
+          "min": 0.99098,
+          "max": 0.99904
+        }
+      }
+    }
+  }
+}

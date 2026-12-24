@@ -286,3 +286,54 @@ monitor = SpectralMonitor.load("spectral_baseline.pt", device="cuda", allow_pick
 | `latency_ms` | `float` | Scan time, forward pass included |
 | `per_layer` | `List[float]` | Largest z-score per layer |
 | `feature_scores` | `Dict[str, float]` | Mean z-score per spectral feature |
+
+---
+
+## `statelens.evaluation`
+
+Batch scoring, threshold selection and reports. All five names are also importable from `statelens`.
+
+```python
+scores = score_states(guard, states, batch_size=256)            # np.ndarray, shape (N,)
+scores = score_prompts(guard, model, tokenizer, prompts,
+                       device=None, max_length=512)             # extracts, then scores
+t = threshold_at_fpr(domain_scores, target_fpr=0.01)            # float
+report = evaluate(domain_scores, contrast_scores, threshold=0.5)   # EvalReport
+```
+
+`threshold_at_fpr` returns the lowest threshold that blocks at most `target_fpr` of the given domain scores. A prompt is blocked when its score is above the threshold.
+
+### `statelens.EvalReport`
+
+| Field | Type | Description |
+|---|---|---|
+| `threshold` | `float` | Threshold used |
+| `n_domain`, `n_contrast` | `int` | Number of prompts in each set |
+| `domain_accepted`, `contrast_rejected` | `int` | Counts |
+| `acceptance_rate` | `float` | Share of domain prompts let through |
+| `false_block_rate` | `float` | One minus the acceptance rate |
+| `rejection_rate` | `float` | Share of contrast prompts blocked |
+| `acceptance_ci`, `rejection_ci` | `List[float]` | 95% Wilson intervals |
+| `auroc` | `float` | Area under the ROC curve, contrast as the positive class |
+
+Methods: `report.summary()` returns text, `report.to_dict()` returns plain data.
+
+`statelens.evaluation` also has `auroc(domain_scores, contrast_scores)` and `wilson_interval(successes, n)`.
+
+---
+
+## Guard cards
+
+```python
+guard.card()                    # dict describing the guard
+guard.save("guard.pt")          # also writes guard.pt.card.json
+guard.save("guard.pt", card=False)
+guard.eval_report = report      # included in the card
+guard.train_stats               # data counts, seed, epochs, validation accuracy
+```
+
+---
+
+## Command line
+
+The `statelens` command wraps the API above. See the [command line reference](cli.md).

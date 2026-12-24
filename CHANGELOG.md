@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 - 2026-12-24
+
+Evaluation, command line and benchmark.
+
+- New `statelens.evaluation` module: `score_states`, `score_prompts`, `threshold_at_fpr`, `evaluate` and `EvalReport`.
+- New `statelens` command with `train`, `evaluate`, `check` and `select`.
+- Guard cards: `guard.save()` also writes `<path>.card.json`. Training statistics are stored in the checkpoint.
+- `Guard.train_from_states()` now records the pooling mode from its config.
+- New docs: command line reference, benchmark, roadmap and governance. A docs site is built with MkDocs.
+- New reproducible benchmark in `benchmarks/`, on open data with two text baselines.
+- New example `09_end_to_end.py`.
+
 ## 0.1.1 - 2026-12-24
 
 Security hardening.

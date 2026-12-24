@@ -35,6 +35,16 @@ Docs use short, direct sentences. Do not use em dashes or semicolons in prose. U
 
 Do not report vulnerabilities in public issues. See [SECURITY.md](SECURITY.md).
 
+## Sign your work (DCO)
+
+This project uses the [Developer Certificate of Origin](https://developercertificate.org/). It is a statement that you wrote the change or have the right to submit it. Add a sign-off line to each commit:
+
+```bash
+git commit -s -m "Fix threshold rounding"
+```
+
+This adds `Signed-off-by: Your Name <you@example.com>` to the commit message.
+
 ## License
 
 By contributing, you agree that your contribution is licensed under the Apache License 2.0.

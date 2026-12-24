@@ -47,6 +47,8 @@ class Guard:
         self.hidden_dim = None
         self.model_name = None
         self.pooling = "last_token"
+        self.train_stats = {}
+        self.eval_report = None
 
         self._plaintext_backend = PlaintextBackend(device)
         self._he_backend = None
@@ -120,6 +122,7 @@ class Guard:
         cfg = config or TrainConfig()
         self.hidden_dim = hidden_dim
         self.layer_indices = layer_indices
+        self.pooling = cfg.pooling
         self._train_classifier(safe_states, harmful_states, cfg, domain)
 
     def _train_classifier(self, safe_states, harmful_states, cfg, domain):
@@ -171,13 +174,23 @@ class Guard:
             with torch.no_grad():
                 preds = self.classifier.predict_proba(vx.to(self.device))
                 va = ((preds > 0.5).cpu().float() == vy).float().mean().item()
-            if va > best_acc:
+            if best_state is None or va > best_acc:
                 best_acc = va
                 best_state = {k: v.cpu().clone()
                               for k, v in self.classifier.state_dict().items()}
 
         self.classifier.load_state_dict(best_state)
         self.classifier.cpu().eval()
+        self.train_stats = {
+            "n_domain": int(len(safe_states)),
+            "n_contrast": int(len(harmful_states)),
+            "n_layers": int(train_data.shape[1]),
+            "epochs": int(cfg.epochs),
+            "seed": int(cfg.seed),
+            "val_split": float(cfg.val_split),
+            "best_val_accuracy": float(best_acc),
+            "domain": domain,
+        }
 
     def check(self, prompt_or_states, encrypted: bool = False,
               model=None, tokenizer=None) -> CheckResult:
@@ -260,9 +273,35 @@ class Guard:
         from .integrations.huggingface import create_protected
         return create_protected(self, pipeline_or_model)
 
-    def save(self, path: str):
+    def card(self) -> dict:
+        """Describe this guard as plain data: what it is and how it was made."""
+        from . import __version__
+        report = self.eval_report
+        if report is not None and hasattr(report, "to_dict"):
+            report = report.to_dict()
+        return {
+            "statelens_version": __version__,
+            "model_name": self.model_name or "",
+            "architecture": self.architecture,
+            "hidden_dim": self.hidden_dim,
+            "projection_dim": self.projection_dim,
+            "pooling": self.pooling,
+            "layer_indices": self.layer_indices,
+            "threshold": float(self.threshold),
+            "training": dict(self.train_stats or {}),
+            "evaluation": report,
+        }
+
+    def save(self, path: str, card: bool = True):
+        """Save the guard. With card=True, also write <path>.card.json,
+        a readable record of the model, data counts, threshold and any
+        evaluation report attached as guard.eval_report."""
         if self.classifier is None:
             raise RuntimeError("Nothing to save. Train first.")
+        if card:
+            import json
+            with open(str(path) + ".card.json", "w") as f:
+                json.dump(self.card(), f, indent=2)
         save_checkpoint(
             path,
             classifier=self.classifier,
@@ -274,7 +313,8 @@ class Guard:
             pooling=self.pooling,
             layer_indices=self.layer_indices,
             model_name=self.model_name or "",
-            threshold=self.threshold)
+            threshold=self.threshold,
+            train_stats=self.train_stats)
 
     @classmethod
     def load(cls, path: str, device: str = "cuda",
@@ -295,6 +335,7 @@ class Guard:
         guard.pooling = checkpoint["pooling"]
         guard.layer_indices = checkpoint.get("layer_indices")
         guard.model_name = checkpoint.get("model_name")
+        guard.train_stats = checkpoint.get("train_stats") or {}
         guard.norm_mean = checkpoint["norm_mean"]
         guard.norm_std = checkpoint["norm_std"]
         guard.classifier = get_classifier(

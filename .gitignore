@@ -11,3 +11,6 @@ cpp/build/
 .pytest_cache/
 /models/
 .DS_Store
+site/
+benchmarks/cache/
+benchmarks/logs/

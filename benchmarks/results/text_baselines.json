@@ -1,0 +1,33 @@
+{
+  "target_fpr": 0.01,
+  "results": {
+    "tfidf_logreg": {
+      "threshold": 0.5398582827268479,
+      "dev_false_block_rate": 0.01,
+      "accept/test_domain": 0.994,
+      "accept/test_domain_unseen_intent": 0.95,
+      "reject/test_offtopic": 0.964,
+      "auroc/test_offtopic": 0.996232,
+      "reject/test_harmful": 0.9219330855018587,
+      "auroc/test_harmful": 0.9946171003717472,
+      "reject/test_offtopic_unseen_source": 0.97,
+      "auroc/test_offtopic_unseen_source": 0.99734,
+      "reject/test_harmful_unseen_source": 0.95,
+      "auroc/test_harmful_unseen_source": 0.997
+    },
+    "minilm_logreg": {
+      "threshold": 0.4423574209213257,
+      "dev_false_block_rate": 0.01,
+      "accept/test_domain": 0.976,
+      "accept/test_domain_unseen_intent": 0.94,
+      "reject/test_offtopic": 0.996,
+      "auroc/test_offtopic": 0.999512,
+      "reject/test_harmful": 0.9535315985130112,
+      "auroc/test_harmful": 0.9962639405204461,
+      "reject/test_offtopic_unseen_source": 0.96,
+      "auroc/test_offtopic_unseen_source": 0.9947,
+      "reject/test_harmful_unseen_source": 0.98,
+      "auroc/test_harmful_unseen_source": 0.99864
+    }
+  }
+}

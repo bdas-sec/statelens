@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use StateLens, please cite it as below."
+title: "StateLens: hidden-state domain guardrails for LLMs"
+type: software
+authors:
+  - family-names: Das
+    given-names: Bodhisattva
+    affiliation: Carnegie Mellon University
+  - family-names: Furtado
+    given-names: Jaden
+    affiliation: RUDRA Cybersecurity
+repository-code: "https://github.com/bdas-sec/statelens"
+url: "https://github.com/bdas-sec/statelens"
+license: Apache-2.0
+version: 0.2.0
+date-released: "2026-12-24"
+keywords:
+  - LLM guardrails
+  - hidden states
+  - AI security
+  - domain restriction

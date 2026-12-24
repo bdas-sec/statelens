@@ -1,6 +1,6 @@
 # StateLens User Guide
 
-This guide takes you from install to a deployed guard. Read sections 1 to 6 in order. The later sections are optional and stand alone.
+This guide covers the Python API, from install to a deployed guard. Read sections 1 to 6 in order. The later sections are optional and stand alone.
 
 ## Contents
 
@@ -120,6 +120,15 @@ guard.save("my_guard.pt")
 
 The checkpoint is a few megabytes. It holds the classifier weights, the normalisation statistics, the layer list and the pooling mode.
 
+`save()` also writes a guard card, `my_guard.pt.card.json`. It records the model, the data counts, the seed, the pooling mode, the threshold and any evaluation report. Keep it with the checkpoint. Pass `card=False` to skip it.
+
+The same steps are available from the shell. See the [command line reference](cli.md):
+
+```bash
+statelens train --model meta-llama/Llama-3.2-3B-Instruct \
+    --domain domain.txt --contrast contrast.txt --out my_guard.pt
+```
+
 ### Choose an architecture
 
 | | `simple` | `attention` |
@@ -213,11 +222,27 @@ guard.threshold = 0.3   # stricter: blocks more, with more false rejections
 guard.threshold = 0.7   # looser: blocks less, with more misses
 ```
 
-To pick a value:
+Set it from the share of real users you accept blocking by mistake. Score held-out domain prompts, then let StateLens choose the threshold:
 
-1. Score a held-out set of domain prompts and a held-out set of contrast prompts.
-2. For each candidate threshold, count the domain prompts rejected and the contrast prompts accepted.
-3. Choose the threshold that meets the false rejection rate your application can accept.
+```python
+from statelens import score_states, threshold_at_fpr, evaluate
+
+dev_scores = score_states(guard, dev_domain_states)        # (N, L, hidden_dim) in
+guard.threshold = threshold_at_fpr(dev_scores, target_fpr=0.01)
+
+report = evaluate(
+    score_states(guard, test_domain_states),
+    score_states(guard, test_contrast_states),
+    threshold=guard.threshold,
+)
+print(report.summary())
+guard.eval_report = report      # recorded in the guard card on save
+guard.save("my_guard.pt")
+```
+
+`threshold_at_fpr` returns the lowest threshold that blocks at most the target share of the dev prompts. `evaluate` reports the acceptance rate, the rejection rate, 95% confidence intervals and AUROC. Use a dev split for the threshold and a separate test split for the report.
+
+`score_states` scores a whole batch at once. `score_prompts(guard, model, tokenizer, prompts)` does the extraction for you.
 
 The verdict bands in `CheckResult` (0.3 and 0.7) are fixed. The threshold affects only `protect()`.
 
