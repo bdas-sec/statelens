@@ -60,11 +60,11 @@ TEST_PROMPTS = [
 def main():
     print("Loading model...")
     tokenizer = AutoTokenizer.from_pretrained(
-        MODEL_NAME, cache_dir=MODEL_CACHE, trust_remote_code=True)
+        MODEL_NAME, cache_dir=MODEL_CACHE)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL_NAME, cache_dir=MODEL_CACHE, trust_remote_code=True,
+        MODEL_NAME, cache_dir=MODEL_CACHE,
         dtype=torch.float16).to(DEVICE)
     model.eval()
 

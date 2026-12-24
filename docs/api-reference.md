@@ -26,7 +26,8 @@ guard.train(
     model_name: str = "meta-llama/Llama-3.2-3B-Instruct",
     model_cache: str = "./models",                  # HuggingFace cache dir
     config: Optional[TrainConfig] = None,           # training hyperparameters
-    domain: str = ""                                # label for the checkpoint
+    domain: str = "",                               # label for the checkpoint
+    trust_remote_code: bool = False                 # passed to transformers
 )
 ```
 
@@ -78,8 +79,10 @@ output = protected("prompt", max_new_tokens=50)
 
 ```python
 guard.save("path/to/guard.pt")
-guard = Guard.load("path/to/guard.pt", device="cuda")
+guard = Guard.load("path/to/guard.pt", device="cuda", allow_pickle=False)
 ```
+
+Loading uses PyTorch's `weights_only` loader, which cannot run code. `allow_pickle=True` uses the full pickle loader. Use it only for a file you created.
 
 ---
 
@@ -269,7 +272,7 @@ monitor.calibrate(model, tokenizer, prompts, max_length=512, show_progress=True)
 result = monitor.scan(model, tokenizer, prompt, max_length=512)        # ScanResult
 results = monitor.scan_batch(model, tokenizer, prompts)                # List[ScanResult]
 monitor.save("spectral_baseline.pt")
-monitor = SpectralMonitor.load("spectral_baseline.pt", device="cuda")
+monitor = SpectralMonitor.load("spectral_baseline.pt", device="cuda", allow_pickle=False)
 ```
 
 ### `statelens.ScanResult`

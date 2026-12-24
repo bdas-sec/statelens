@@ -290,18 +290,26 @@ class SpectralMonitor:
             raise RuntimeError("Nothing to save. Calibrate first.")
         data = {
             "baseline": self._baseline,
-            "threshold": self._threshold,
+            "threshold": float(self._threshold),
             "threshold_percentile": self.threshold_percentile,
             "n_layers": self._n_layers,
             "features": self.features,
-            "calibration_scores": self._calibration_scores,
+            "calibration_scores": [
+                float(s) for s in (self._calibration_scores or [])],
         }
         torch.save(data, path)
 
     @classmethod
-    def load(cls, path: str, device: str = "cuda") -> "SpectralMonitor":
-        """Load a saved calibration baseline."""
-        data = torch.load(path, map_location="cpu", weights_only=False)
+    def load(cls, path: str, device: str = "cuda",
+             allow_pickle: bool = False) -> "SpectralMonitor":
+        """Load a saved calibration baseline.
+
+        The file is read with torch's weights_only loader, which cannot
+        run code. A baseline saved by version 0.1.0 may need
+        allow_pickle=True. Use that only for a file you fully trust.
+        """
+        from .checkpoint import safe_torch_load
+        data = safe_torch_load(path, allow_pickle=allow_pickle)
         monitor = cls(
             device=device,
             threshold_percentile=data["threshold_percentile"],

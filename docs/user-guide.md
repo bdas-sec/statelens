@@ -418,9 +418,9 @@ StateLens is alpha software. Know these limits before you deploy it.
 
 **Drift.** Retrain when your domain changes, and whenever the model changes.
 
-**Checkpoints are code.** `Guard.load()` and `SpectralMonitor.load()` use PyTorch's pickle loader. A malicious checkpoint can run code on load. Load files only from sources you trust.
+**Checkpoints.** `Guard.load()` and `SpectralMonitor.load()` use PyTorch's `weights_only` loader. It accepts tensors and plain values, and it refuses anything that could run code. Both take `allow_pickle=True` for older files that fail to load. That option can run code from the file, so use it only for files you created. A loaded checkpoint can still be a bad guard, so get checkpoints from a source you trust.
 
-**Remote code.** `guard.train()` loads the model with `trust_remote_code=True`. Use model repositories you trust.
+**Remote code.** `guard.train()` does not run code from the model repository. Some models need it. For those, pass `trust_remote_code=True`, and only for a repository you trust.
 
 **Logging.** A blocked prompt may contain sensitive text. Decide what you store before you log rejected prompts.
 
@@ -432,6 +432,7 @@ StateLens is alpha software. Know these limits before you deploy it.
 | `RuntimeError: Guard not trained` | Call `train()`, `train_from_states()` or `Guard.load()` first. |
 | `ValueError: Hidden dimension mismatch` | The guard was trained on a different model. Retrain or load the matching model. |
 | `ValueError: model and tokenizer required` | Pass `model=` and `tokenizer=` when you give `check()` a string. |
+| `ValueError: Refusing to load` | The file holds pickled objects. A spectral baseline saved by 0.1.0 can cause this. Recalibrate and save again, or pass `allow_pickle=True` if you created the file. |
 | `HENotAvailable` | The HE binaries are not built. See [Building HE Binaries](building-he-binaries.md). |
 | CUDA errors on a machine without a GPU | Pass `device="cpu"` to `Guard(...)`, `Guard.load(...)` and `extract_states(...)`. |
 | Every prompt is rejected | The domain set is too narrow, or the model differs from the training model. Add varied domain prompts and check the model name. |

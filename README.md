@@ -156,8 +156,8 @@ Read these limits before you rely on it:
 
 ## Security
 
-- A guard checkpoint is a PyTorch file loaded with `pickle`. Load checkpoints only from sources you trust.
-- `guard.train()` loads the LLM with `trust_remote_code=True`. Train only on model repositories you trust.
+- Checkpoints are loaded with PyTorch's `weights_only` loader. It accepts tensors and plain values only, so a checkpoint cannot run code on load. `allow_pickle=True` turns this off. Use it only for files you created.
+- `guard.train()` does not run code from model repositories. Pass `trust_remote_code=True` only for a repository you trust.
 
 To report a vulnerability, see [SECURITY.md](https://github.com/bdas-sec/statelens/blob/main/SECURITY.md).
 

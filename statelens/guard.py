@@ -55,11 +55,16 @@ class Guard:
               model_name: str = "meta-llama/Llama-3.2-3B-Instruct",
               model_cache: str = "./models",
               config: Optional[TrainConfig] = None,
-              domain: str = ""):
+              domain: str = "",
+              trust_remote_code: bool = False):
         """Train the guard on safe (domain) and harmful (contrast) prompts.
 
         Loads the LLM, extracts hidden states, trains the classifier,
         then frees the LLM.
+
+        trust_remote_code is passed to transformers. Leave it False
+        unless the model needs custom code from its repository and you
+        trust that repository.
         """
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -69,11 +74,13 @@ class Guard:
 
         print(f"Loading {model_name}...")
         tokenizer = AutoTokenizer.from_pretrained(
-            model_name, cache_dir=model_cache, trust_remote_code=True)
+            model_name, cache_dir=model_cache,
+            trust_remote_code=trust_remote_code)
         if tokenizer.pad_token is None:
             tokenizer.pad_token = tokenizer.eos_token
         model = AutoModelForCausalLM.from_pretrained(
-            model_name, cache_dir=model_cache, trust_remote_code=True,
+            model_name, cache_dir=model_cache,
+            trust_remote_code=trust_remote_code,
             dtype=torch.float16).to(self.device)
         model.eval()
 
@@ -270,8 +277,15 @@ class Guard:
             threshold=self.threshold)
 
     @classmethod
-    def load(cls, path: str, device: str = "cuda") -> "Guard":
-        checkpoint = load_checkpoint(path)
+    def load(cls, path: str, device: str = "cuda",
+             allow_pickle: bool = False) -> "Guard":
+        """Load a saved guard.
+
+        The file is read with torch's weights_only loader, which cannot
+        run code. allow_pickle=True turns that protection off. Use it
+        only for a file you fully trust.
+        """
+        checkpoint = load_checkpoint(path, allow_pickle=allow_pickle)
         guard = cls(
             architecture=checkpoint["architecture"],
             device=device,

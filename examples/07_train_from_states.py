@@ -48,8 +48,8 @@ guard.train_from_states(
 guard.save("guard_from_states.pt")
 
 # Later: train with a different seed without re-extracting
-safe_states = torch.load("safe_states.pt")
-harm_states = torch.load("harm_states.pt")
+safe_states = torch.load("safe_states.pt", weights_only=True)
+harm_states = torch.load("harm_states.pt", weights_only=True)
 
 for seed in [42, 123, 456]:
     guard = Guard(architecture="attention", device="cuda")

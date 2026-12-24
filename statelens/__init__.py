@@ -19,7 +19,7 @@ from .extraction import extract_states, extract_single
 from .config import CheckResult, GuardedOutput, Blocked, HENotAvailable
 from .spectral import SpectralMonitor, ScanResult
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "Guard", "DataSelector", "extract_states", "extract_single",
     "CheckResult", "GuardedOutput", "Blocked", "HENotAvailable",
