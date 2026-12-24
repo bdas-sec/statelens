@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/statelens-guard/"><img src="https://img.shields.io/pypi/v/statelens-guard" alt="PyPI version" /></a>
+  <a href="https://pypi.org/project/statelens-guard/"><img src="https://img.shields.io/pypi/v/statelens-guard.svg" alt="PyPI version" /></a>
   <a href="https://github.com/bdas-sec/statelens/actions/workflows/ci.yml"><img src="https://github.com/bdas-sec/statelens/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
   <a href="https://github.com/bdas-sec/statelens/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0 license" /></a>
 </p>
@@ -217,6 +217,6 @@ If you use StateLens, please cite the software:
 
 StateLens is released under the [Apache License 2.0](https://github.com/bdas-sec/statelens/blob/main/LICENSE).
 
-StateLens was created by [Jaden Furtado](https://www.linkedin.com/in/jadenfurtado/) at RUDRA Cybersecurity Pvt. Ltd. It is maintained by Jaden Furtado and Bodhisattva Das.
+StateLens was created by [Jaden Furtado](https://www.linkedin.com/in/jadenfurtado/) at RUDRA Cybersecurity Pvt. Ltd. It is maintained by Jaden Furtado and [Bodhisattva Das](https://www.linkedin.com/in/bdas1201/).
 
 Encrypted inference builds on [HEonGPU](https://github.com/Alisah-Ozcan/HEonGPU) and the [CKKS scheme](https://eprint.iacr.org/2016/421). Data selection uses the k-center algorithm of [Gonzalez (1985)](https://doi.org/10.1016/0304-3975(85)90224-5).
