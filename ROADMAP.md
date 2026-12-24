@@ -9,7 +9,6 @@ This is a plan, not a promise. Open an issue to propose changes.
 
 ## Next
 
-- More pooling options.
 - Chat-template aware extraction, so training matches production prompts by default.
 - Batched extraction for faster training.
 - A harder benchmark: near-miss prompts in a regulated domain.
@@ -19,7 +18,7 @@ This is a plan, not a promise. Open an issue to propose changes.
 
 - Guards for multi-turn conversations.
 - Calibration reports and drift monitoring helpers.
-- Reproducible accuracy and latency results for encrypted inference.
+- A reproducible script for encrypted inference results.
 - A mapping of guard use to the OWASP Top 10 for LLM Applications.
 
 ## Not planned

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Turn results/*.json into a Markdown table and, optionally, LaTeX tables.
+"""Turn results/*.json into Markdown tables.
 
-    python make_tables.py                      # prints Markdown
-    python make_tables.py --tex-dir DIR        # also writes results.tex, auroc.tex, numbers.tex
+    python make_tables.py
 """
 
 import argparse
@@ -21,10 +20,6 @@ RATE_COLS = [("accept/test_domain", "Accept: domain"),
 AUROC_COLS = [("auroc/test_offtopic", "Off-topic"), ("auroc/test_harmful", "Harmful"),
               ("auroc/test_offtopic_unseen_source", "Off-topic, unseen source"),
               ("auroc/test_harmful_unseen_source", "Harmful, unseen source")]
-TEX_HEAD = {"accept/test_domain": "Dom.", "accept/test_domain_unseen_intent": "Dom.\\ UI",
-            "reject/test_offtopic": "Off.", "reject/test_harmful": "Harm.",
-            "reject/test_offtopic_unseen_source": "Off.\\ US",
-            "reject/test_harmful_unseen_source": "Harm.\\ US"}
 
 
 def load(results):
@@ -59,31 +54,9 @@ def markdown(rows, cols, scale, digits):
     return "\n".join(out)
 
 
-def tex_table(rows, cols, scale, digits, heads):
-    lines = ["\\begin{tabular}{@{}l" + "r" * len(cols) + "@{}}", "\\toprule",
-             "Method & " + " & ".join(heads[k] for k, _ in cols) + " \\\\", "\\midrule"]
-    last = None
-    for name, kind, mean, std in rows:
-        if last == "text" and kind == "guard":
-            lines.append("\\midrule")
-        last = kind
-        short = (name.replace(" + logistic regression", "").replace(" embeddings", "")
-                 .replace(", simple", " S").replace(", attention", " A"))
-        cells = []
-        for k, _ in cols:
-            if std is None:
-                cells.append(f"{mean[k] * scale:.{digits}f}")
-            else:
-                cells.append(f"{mean[k] * scale:.{digits}f}\\,{{\\scriptsize$\\pm${std[k] * scale:.{digits}f}}}")
-        lines.append(short + " & " + " & ".join(cells) + " \\\\")
-    lines += ["\\bottomrule", "\\end{tabular}"]
-    return "\n".join(lines) + "\n"
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=str(HERE / "results"))
-    ap.add_argument("--tex-dir")
     args = ap.parse_args()
     rows = load(Path(args.results))
 
@@ -91,14 +64,6 @@ def main():
     print(markdown(rows, RATE_COLS, 100, 1))
     print("\nAUROC against the domain test split.\n")
     print(markdown(rows, AUROC_COLS, 1, 3))
-
-    if args.tex_dir:
-        d = Path(args.tex_dir)
-        (d / "results.tex").write_text(tex_table(rows, RATE_COLS, 100, 1, TEX_HEAD))
-        auroc_heads = {"auroc/test_offtopic": "Off.", "auroc/test_harmful": "Harm.",
-                       "auroc/test_offtopic_unseen_source": "Off.\\ US",
-                       "auroc/test_harmful_unseen_source": "Harm.\\ US"}
-        (d / "auroc.tex").write_text(tex_table(rows, AUROC_COLS, 1, 3, auroc_heads))
 
 
 if __name__ == "__main__":

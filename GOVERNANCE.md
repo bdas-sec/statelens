@@ -19,7 +19,7 @@ Contributors with a record of good pull requests and reviews can be invited by t
 
 ## Vendor neutrality
 
-The project does not promote any vendor's product. Documentation describes other tools only by what their own sources state. Benchmarks use open data and open models.
+The project does not promote any vendor's product. Benchmarks use open data and open models.
 
 ## Releases
 

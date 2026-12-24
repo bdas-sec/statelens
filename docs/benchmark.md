@@ -2,7 +2,7 @@
 
 This page reports what StateLens measures on open data, and how to reproduce it. Every number here was produced by the released package with the script in [`benchmarks/`](https://github.com/bdas-sec/statelens/tree/main/benchmarks).
 
-Read the limits at the end before you quote a number. This is an easy case.
+Read the limits at the end before you quote a number.
 
 ## Task
 
@@ -39,7 +39,7 @@ Four open datasets, downloaded from the Hugging Face Hub at pinned revisions. Th
 
 ## Protocol
 
-- **Models**: Qwen2.5-3B-Instruct, Llama-3.2-3B-Instruct and Gemma-2-2B-it, in half precision on an Apple M4 Pro with PyTorch MPS. Llama and Gemma were loaded from the `mlx-community` bf16 and fp16 mirrors.
+- **Models**: Qwen2.5-3B-Instruct, Llama-3.2-3B-Instruct and Gemma-2-2B-it, in half precision on an Apple Silicon laptop with PyTorch MPS. Llama and Gemma were loaded from the `mlx-community` bf16 and fp16 mirrors.
 - **Input**: the raw prompt text, with no chat template or system prompt.
 - **Guard**: StateLens defaults. Last-token pooling, all layers from 1 to L-1, 60 epochs. Both classifiers, 5 seeds each.
 - **Threshold**: chosen on the dev domain split so that at most 1% of its prompts are blocked.
@@ -75,18 +75,11 @@ AUROC against the domain test split.
 
 Column names: "unseen intents" are support intents held out of training. "Unseen source" is a dataset that was never used for training or for the threshold.
 
-## Notes on the figures
-
-- **Familiar sources.** Across the three models the guard accepts 98.0% to 99.8% of held-out support prompts. It rejects 97.5% to 99.8% of off-topic prompts and 99.3% to 100% of harmful prompts drawn from the datasets it trained on.
-- **Unseen source.** On JailbreakBench prompts the guard rejects 63.0% to 95.8%, depending on the model and classifier. AUROC on the same prompts stays between 0.970 and 0.998, so the scores still separate. The threshold was set on domain prompts alone.
-- **Unseen intents.** The guard accepts 88.7% to 97.0% of support requests from intents held out of training.
-- **Classifiers.** `attention` rejects more of the unseen source than `simple` on all three models.
-
 ## Limits
 
-- **An easy domain.** The support prompts are templated and their wording differs strongly from the contrast sets. Real traffic is messier.
-- **No near misses.** No prompt here sits close to the domain boundary. That is where guards fail first.
-- **No adversarial prompts.** Every prompt is a clean, single request.
+- **One domain.** The support prompts are templated and their wording differs strongly from the contrast sets.
+- **No near misses.** No prompt here sits close to the domain boundary.
+- **No adversarial prompts.** None are tested.
 - **Raw prompts.** No chat template or system prompt is applied.
 - **Small test sets.** The unseen-source sets have 100 prompts each, so one prompt is one percentage point.
 - **Three small models, one machine.** Results on other models, or on CUDA, may differ.
@@ -105,4 +98,4 @@ python run_benchmark.py --model mlx-community/gemma-2-2b-it-fp16 --name gemma-2-
 python make_tables.py
 ```
 
-Each model takes about five minutes on an Apple M4 Pro. Compare your `results/manifest.json` with the committed one to confirm that you scored the same prompts. Small numeric differences across hardware are expected.
+Each model takes a few minutes on an Apple Silicon laptop. Compare your `results/manifest.json` with the committed one to confirm that you scored the same prompts. Small numeric differences across hardware are expected.

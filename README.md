@@ -24,9 +24,9 @@
 - [Benchmark](#benchmark)
 - [Documentation](#documentation)
 - [Project status and limits](#project-status-and-limits)
-- [Cite](#cite)
 - [Security](#security)
 - [Contributing](#contributing)
+- [Cite](#cite)
 - [License and credits](#license-and-credits)
 
 ## What it does
@@ -163,7 +163,7 @@ A customer-support domain guard on open data, three open models and 5 seeds, wit
 | StateLens `attention`, Llama-3.2-3B | 98.0 ± 0.8 | 99.8 ± 0.2 | 99.4 ± 0.5 | 95.4 ± 5.0 |
 | StateLens `attention`, Gemma-2-2B | 99.6 ± 0.2 | 99.4 ± 0.7 | 99.9 ± 0.2 | 95.8 ± 4.2 |
 
-This is an easy task with clean prompts in one domain. The full tables, the `simple` classifier, the protocol and the limits are in [docs/benchmark.md](https://github.com/bdas-sec/statelens/blob/main/docs/benchmark.md). The script is in [`benchmarks/`](https://github.com/bdas-sec/statelens/tree/main/benchmarks).
+Scope: one support domain, three models and 5 seeds. The full tables, the `simple` classifier, the protocol and the limits are in [docs/benchmark.md](https://github.com/bdas-sec/statelens/blob/main/docs/benchmark.md). The script is in [`benchmarks/`](https://github.com/bdas-sec/statelens/tree/main/benchmarks).
 
 ## Documentation
 
@@ -184,9 +184,9 @@ Read these limits before you rely on it:
 
 - **It is one layer, not a complete defence.** Use it together with input validation, output filtering and the model's own safety training.
 - **Results depend on your data.** A guard is only as good as its domain and contrast prompts. Measure acceptance and rejection rates on a held-out set from your own traffic before deployment.
-- **Encoded input is hard.** Base64, ROT13 and similar encodings can move a prompt away from both training sets. Detection of these varies widely by domain.
-- **One guard, one model.** A guard trained on one LLM does not transfer to another. Retrain when you change or fine-tune the model.
-- **The benchmark is an easy case.** It uses clean, single-request prompts in one domain. It does not test adversarial prompts or encrypted inference.
+- **Encoded input.** Encoded text, for example Base64, may be scored differently from plain text. Test the inputs you expect.
+- **One guard, one model.** A guard is tied to the model it was trained on. Retrain when you change or fine-tune the model.
+- **The benchmark is narrow.** It covers one domain. It does not test adversarial prompts or encrypted inference.
 
 ## Security
 

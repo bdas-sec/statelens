@@ -5,7 +5,7 @@ A reproducible benchmark of StateLens on open data, with two text baselines.
 | File | Contents |
 |---|---|
 | `run_benchmark.py` | Builds the splits, extracts hidden states, trains and scores the guards and the text baselines |
-| `make_tables.py` | Turns the result files into Markdown and LaTeX tables |
+| `make_tables.py` | Turns the result files into Markdown tables |
 | `results/manifest.json` | Dataset revisions and a SHA-256 hash of every split |
 | `results/text_baselines.json` | TF-IDF and MiniLM baselines |
 | `results/<model>.json` | Per-seed and summary results for each model |

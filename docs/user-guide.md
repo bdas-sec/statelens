@@ -148,7 +148,7 @@ config = TrainConfig(epochs=60, batch_size=16, lr=5e-4, pooling="last_token", se
 guard.train(domain_prompts, contrast_prompts, model_name="...", config=config)
 ```
 
-`pooling="mean"` averages over all token positions. `pooling="last_token"` reads only the final position. The mode is saved in the checkpoint and used again at check time.
+`pooling="mean"` takes the mean of the hidden states over the tokens. `pooling="last_token"` takes the hidden state at the last token. The mode is saved in the checkpoint and used again at check time.
 
 ## 5. Check prompts
 
@@ -437,7 +437,7 @@ StateLens is alpha software. Know these limits before you deploy it.
 
 **Measure on your own data.** Performance depends on the model, the domain and the training prompts. Hold out data and measure both false rejections and misses before you go live.
 
-**Encodings.** Base64, ROT13, leetspeak and similar encodings change the model's representation of a prompt. Detection of encoded requests varies a lot between domains. Test the encodings that matter to you.
+**Encodings.** Encoded text, for example Base64, may be scored differently from plain text. Test the inputs you expect.
 
 **Truncation.** Extraction truncates prompts at 512 tokens by default (`max_length`). Text beyond that is not scored by `check()`.
 

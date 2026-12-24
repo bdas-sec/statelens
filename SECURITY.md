@@ -23,4 +23,4 @@ Out of scope:
 
 - `Guard.load()` and `SpectralMonitor.load()` use PyTorch's `weights_only` loader by default. The `allow_pickle=True` option uses the full pickle loader and can run code from the file. Use it only for files you created.
 - `guard.train()` runs code from a model repository only when you pass `trust_remote_code=True`.
-- Version 0.1.0 loaded checkpoints with pickle and always set `trust_remote_code=True`. Upgrade to 0.1.1 or later.
+- Version 0.1.0 loaded checkpoints with pickle and always set `trust_remote_code=True`. Upgrade to 0.2.0 or later.
