@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+*.pt
+*.bin
+cpp/build/
+.eggs/
+.venv/
+.pytest_cache/
+/models/
+.DS_Store

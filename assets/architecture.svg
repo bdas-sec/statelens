@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 980" font-family="'Inter', 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <marker id="tri" viewBox="0 0 12 8" refX="12" refY="4" markerWidth="10" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0 0, 12 4, 0 8" fill="#14b8a6"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="980" fill="#fafcfc"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- TRAINING FLOW                                   -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <text x="50" y="35" fill="#0d9488" font-size="11" font-weight="600" letter-spacing="2">TRAINING FLOW</text>
+  <rect x="30" y="50" width="680" height="320" rx="10" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="8,4" opacity="0.5"/>
+
+  <!-- Row 1: Two input boxes -->
+  <!-- Box A: x=60 y=80 w=160 h=55 → bottom edge at y=135, center x=140 -->
+  <rect x="60" y="80" width="160" height="55" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="140" y="104" fill="#0f172a" font-size="13" text-anchor="middle" font-weight="700">Domain Prompts</text>
+  <text x="140" y="120" fill="#64748b" font-size="9" text-anchor="middle">safe · in-domain</text>
+
+  <!-- Box B: x=260 y=80 w=170 h=55 → bottom edge at y=135, center x=345 -->
+  <rect x="260" y="80" width="170" height="55" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="345" y="104" fill="#0f172a" font-size="13" text-anchor="middle" font-weight="700">Contrast Prompts</text>
+  <text x="345" y="120" fill="#64748b" font-size="9" text-anchor="middle">harmful · out-of-domain</text>
+
+  <!-- Arrow A bottom(140,135) → LLM top(245,185) -->
+  <line x1="140" y1="135" x2="210" y2="185" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+  <!-- Arrow B bottom(345,135) → LLM top(280,185) -->
+  <line x1="345" y1="135" x2="280" y2="185" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+
+  <!-- Row 2: LLM box: x=110 y=185 w=270 h=50 → bottom at y=235, center x=245 -->
+  <rect x="110" y="185" width="270" height="50" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="245" y="210" fill="#0f172a" font-size="13" text-anchor="middle" font-weight="700">LLM</text>
+  <text x="245" y="225" fill="#64748b" font-size="9" text-anchor="middle">frozen · extract hidden states</text>
+
+  <!-- Arrow LLM bottom(245,235) → first hex top(105,280) -->
+  <line x1="245" y1="235" x2="245" y2="275" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+
+  <!-- Row 3: Three hexagons + save box, all centered at y=314 -->
+
+  <!-- Hex 1 "Select": center at (120, 314), polygon top at y=280 -->
+  <g transform="translate(85, 280)">
+    <polygon points="35,0 65,18 65,50 35,68 5,50 5,18" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="35" y="38" fill="#0f172a" font-size="11" text-anchor="middle" font-weight="600">Select</text>
+  </g>
+  <!-- Hex 1 right edge at (85+65=150, 314) → Hex 2 left edge at (205+5=210, 314) -->
+  <line x1="150" y1="314" x2="210" y2="314" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+
+  <!-- Hex 2 "Normalize": center at (240, 314) -->
+  <g transform="translate(205, 280)">
+    <polygon points="35,0 65,18 65,50 35,68 5,50 5,18" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="35" y="32" fill="#0f172a" font-size="11" text-anchor="middle" font-weight="600">Norm</text>
+    <text x="35" y="46" fill="#64748b" font-size="8" text-anchor="middle">z-score</text>
+  </g>
+  <!-- Hex 2 right edge at (205+65=270, 314) → Hex 3 left edge at (325+5=330, 314) -->
+  <line x1="270" y1="314" x2="330" y2="314" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+
+  <!-- Hex 3 "Train": center at (360, 314) -->
+  <g transform="translate(325, 280)">
+    <polygon points="35,0 65,18 65,50 35,68 5,50 5,18" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="35" y="32" fill="#0f172a" font-size="11" text-anchor="middle" font-weight="600">Train</text>
+    <text x="35" y="46" fill="#64748b" font-size="8" text-anchor="middle">AdamW</text>
+  </g>
+  <!-- Hex 3 right edge at (325+65=390, 314) → Save box left edge at (460, 314) -->
+  <line x1="390" y1="314" x2="460" y2="314" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+
+  <!-- Save box: x=460 y=290 w=120 h=48 → right edge at x=580, center y=314 -->
+  <rect x="460" y="290" width="120" height="48" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="520" y="312" fill="#0f172a" font-size="11" text-anchor="middle" font-weight="600">guard.save()</text>
+  <text x="520" y="328" fill="#64748b" font-size="9" text-anchor="middle">.pt file</text>
+
+  <!-- Arrow Save right(580,314) → Classifier top-left(780,430) -->
+  <line x1="580" y1="314" x2="780" y2="430" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- CLASSIFIER MODEL                                -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- Classifier: x=780 y=410 w=200 h=80 → bottom at y=490, center x=880 -->
+  <rect x="780" y="410" width="200" height="80" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+  <text x="880" y="438" fill="#0d9488" font-size="15" text-anchor="middle" font-weight="700">Classifier</text>
+  <text x="880" y="458" fill="#64748b" font-size="10" text-anchor="middle">project · attend · x²</text>
+  <text x="880" y="475" fill="#64748b" font-size="10" text-anchor="middle">418K–484K params</text>
+
+  <!-- Arrow Classifier bottom(880,490) → Classify box top(600,590) -->
+  <line x1="880" y1="490" x2="880" y2="540" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="880" y1="540" x2="620" y2="540" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="620" y1="540" x2="620" y2="590" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#tri)"/>
+  <text x="750" y="533" fill="#94a3b8" font-size="9" text-anchor="middle">Guard.load()</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- INFERENCE FLOW                                  -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <text x="50" y="575" fill="#0d9488" font-size="11" font-weight="600" letter-spacing="2">INFERENCE FLOW</text>
+  <rect x="30" y="590" width="1040" height="170" rx="10" fill="none" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="8,4" opacity="0.5"/>
+
+  <!-- All boxes: y=615 h=45, center y=637 -->
+
+  <!-- Prompt: x=55 w=100, right edge=155 -->
+  <rect x="55" y="615" width="100" height="45" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="105" y="642" fill="#0f172a" font-size="12" text-anchor="middle" font-weight="700">Prompt</text>
+  <!-- Arrow right(155,637) → LLM left(205,637) -->
+  <line x1="155" y1="637" x2="205" y2="637" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+
+  <!-- LLM: x=205 w=100, right edge=305 -->
+  <rect x="205" y="615" width="100" height="45" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="255" y="635" fill="#0f172a" font-size="12" text-anchor="middle" font-weight="700">LLM</text>
+  <text x="255" y="650" fill="#64748b" font-size="9" text-anchor="middle">22ms</text>
+  <!-- Arrow right(305,637) → States left(355,637) -->
+  <line x1="305" y1="637" x2="355" y2="637" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+  <!-- Arrow LLM bottom(255,660) down then right to Output top(800,615) -->
+  <polyline points="255,660 255,720 800,720 800,660" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#tri)"/>
+  <text x="530" y="714" fill="#94a3b8" font-size="9" text-anchor="middle">generates response</text>
+
+  <!-- Hidden States: x=355 w=130, right edge=485 -->
+  <rect x="355" y="615" width="130" height="45" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="420" y="635" fill="#0f172a" font-size="12" text-anchor="middle" font-weight="700">Hidden States</text>
+  <text x="420" y="650" fill="#64748b" font-size="9" text-anchor="middle">pool · normalize</text>
+  <!-- Arrow right(485,637) → Classify left(555,637) -->
+  <line x1="485" y1="637" x2="555" y2="637" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+
+  <!-- Classify: x=555 w=130, right edge=685 -->
+  <rect x="555" y="600" width="130" height="60" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="620" y="625" fill="#0f172a" font-size="12" text-anchor="middle" font-weight="700">Classify</text>
+  <text x="620" y="641" fill="#64748b" font-size="9" text-anchor="middle">&lt;1ms plaintext</text>
+  <text x="620" y="654" fill="#0d9488" font-size="9" text-anchor="middle">~776ms encrypted</text>
+  <!-- Classify bottom(620,660) down then right to Decision left(910,637) -->
+  <polyline points="620,660 620,740 900,740 900,637 910,637" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+  <text x="760" y="734" fill="#64748b" font-size="9" text-anchor="middle">score</text>
+
+  <!-- LLM Output: x=735 w=130, right edge=865 -->
+  <rect x="735" y="615" width="130" height="45" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="800" y="635" fill="#0f172a" font-size="12" text-anchor="middle" font-weight="700">LLM Output</text>
+  <text x="800" y="650" fill="#64748b" font-size="9" text-anchor="middle">generated response</text>
+  <!-- Arrow: LLM Output right(865,637) → Decision left(910,637) -->
+  <line x1="865" y1="637" x2="910" y2="637" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+
+  <!-- Decision diamond: center at (940,637), 30px radius -->
+  <polygon points="940,607 970,637 940,667 910,637" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="940" y="641" fill="#0d9488" font-size="11" text-anchor="middle" font-weight="700">?</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- OUTPUTS                                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <text x="50" y="820" fill="#0d9488" font-size="11" font-weight="600" letter-spacing="2">OUTPUTS</text>
+
+  <!-- Decision bottom(940,667) → down to fork at (940,800) -->
+  <line x1="940" y1="667" x2="940" y2="800" stroke="#14b8a6" stroke-width="1.5"/>
+  <circle cx="940" cy="800" r="3" fill="#14b8a6"/>
+
+  <!-- Fork left → Accept: (940,800) → (350,800) → (350,850) -->
+  <polyline points="940,800 350,800 350,850" fill="none" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+  <text x="640" y="794" fill="#64748b" font-size="9" text-anchor="middle">in-domain</text>
+
+  <!-- Fork down → Reject: (940,800) → (940,850) -->
+  <line x1="940" y1="800" x2="940" y2="850" stroke="#14b8a6" stroke-width="1.5" marker-end="url(#tri)"/>
+  <text x="975" y="830" fill="#64748b" font-size="9">out-of-domain</text>
+
+  <!-- Accept: x=220 y=860 w=260 h=55 -->
+  <rect x="220" y="860" width="260" height="55" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <circle cx="258" cy="887" r="12" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <polyline points="252,887 256,893 266,880" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="360" y="883" fill="#0f172a" font-size="14" text-anchor="middle" font-weight="700">ACCEPT</text>
+  <text x="360" y="901" fill="#64748b" font-size="10" text-anchor="middle">response delivered to user</text>
+
+  <!-- Reject: x=830 y=860 w=220 h=55 -->
+  <rect x="830" y="860" width="220" height="55" rx="8" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <circle cx="865" cy="887" r="12" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  <line x1="858" y1="880" x2="872" y2="894" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+  <line x1="872" y1="880" x2="858" y2="894" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+  <text x="955" y="883" fill="#0f172a" font-size="14" text-anchor="middle" font-weight="700">REJECT</text>
+  <text x="955" y="901" fill="#64748b" font-size="10" text-anchor="middle">response blocked</text>
+
+  <!-- Footer -->
+  <line x1="50" y1="940" x2="1050" y2="940" stroke="#e2e8f0" stroke-width="0.5"/>
+  <text x="50" y="958" fill="#b0b8c4" font-size="9">StateLens</text>
+  <text x="1050" y="958" fill="#b0b8c4" font-size="9" text-anchor="end">RUDRA Cybersecurity</text>
+
+</svg>
