@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://pypi.org/project/statelens-guard/"><img src="https://img.shields.io/pypi/v/statelens-guard.svg" alt="PyPI version" /></a>
   <a href="https://github.com/bdas-sec/statelens/actions/workflows/ci.yml"><img src="https://github.com/bdas-sec/statelens/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+  <a href="https://bdas-sec.github.io/statelens/"><img src="https://img.shields.io/badge/docs-website-blue" alt="Documentation website" /></a>
   <a href="https://github.com/bdas-sec/statelens/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0 license" /></a>
 </p>
 
