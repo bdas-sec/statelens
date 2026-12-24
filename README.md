@@ -208,7 +208,7 @@ If you use StateLens, please cite the software:
   author  = {Das, Bodhisattva and Furtado, Jaden},
   title   = {{StateLens}: hidden-state domain guardrails for {LLMs}},
   year    = {2026},
-  version = {0.2.1},
+  version = {0.2.2},
   url     = {https://github.com/bdas-sec/statelens}
 }
 ```

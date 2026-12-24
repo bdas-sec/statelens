@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 - 2026-12-24
+
+README only. No code changes to the library.
+
+- Credits link both maintainers.
+
 ## 0.2.1 - 2026-12-24
 
 Documentation and notices only. No code changes to the library.
