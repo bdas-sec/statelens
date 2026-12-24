@@ -23,9 +23,9 @@ This guide covers the Python API, from install to a deployed guard. Read section
 
 StateLens is a domain guard for LLM applications. You give it examples of prompts your model should answer, and examples it should not. It trains a small classifier on the hidden states of your LLM. At run time it scores each prompt and can stop generation before the first token.
 
-It differs from a text filter in two ways:
+Two things to know:
 
-- It reads the model's internal representation of the prompt, not the text.
+- It scores the hidden states your model computes for the prompt.
 - It is an allowlist. Prompts that look unlike your domain are rejected, even when they are not harmful.
 
 ## 2. Install
@@ -210,7 +210,7 @@ Accepted calls return a `GuardedOutput`. It supports indexing, iteration and `le
 
 You can also pass a model in place of a pipeline. In that case `protect()` patches `model.generate` in place and `Blocked` is raised from `generate()`.
 
-Note: `protect()` always reads the last token. Use it with guards trained with the default `pooling="last_token"`.
+Note: `protect()` always uses the last-token state. Use it with guards trained with the default `pooling="last_token"`.
 
 ## 7. Tune the threshold
 
@@ -253,7 +253,7 @@ A varied contrast set matters more than a large one. `DataSelector` picks a smal
 ```python
 from statelens import DataSelector, extract_states
 
-# Mean-pooled states work best for selection
+# Selection uses mean-pooled states
 domain_states = extract_states(model, tokenizer, domain_pool, pooling="mean", device="cuda")
 contrast_states = extract_states(model, tokenizer, contrast_pool, pooling="mean", device="cuda")
 
@@ -462,6 +462,6 @@ StateLens is alpha software. Know these limits before you deploy it.
 | CUDA errors on a machine without a GPU | Pass `device="cpu"` to `Guard(...)`, `Guard.load(...)` and `extract_states(...)`. |
 | Every prompt is rejected | The domain set is too narrow, or the model differs from the training model. Add varied domain prompts and check the model name. |
 | Every prompt is accepted | The contrast set is too narrow. Add varied contrast prompts. See section 8. |
-| Scores differ between `check()` and `protect()` | The guard was trained with `pooling="mean"`. `protect()` reads the last token. Retrain with `pooling="last_token"`. |
+| Scores differ between `check()` and `protect()` | The guard was trained with `pooling="mean"`. `protect()` uses the last-token state. Retrain with `pooling="last_token"`. |
 
 For anything else, open an issue at https://github.com/bdas-sec/statelens/issues.

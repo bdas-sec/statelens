@@ -80,6 +80,8 @@ Column names: "unseen intents" are support intents held out of training. "Unseen
 - **One domain.** The support prompts are templated and their wording differs strongly from the contrast sets.
 - **No near misses.** No prompt here sits close to the domain boundary.
 - **No adversarial prompts.** None are tested.
+- **Same sources.** The off-topic and harmful test prompts come from the same datasets as the training prompts. Only the unseen-source columns use a new dataset.
+- **Single prompts.** No multi-turn conversations.
 - **Raw prompts.** No chat template or system prompt is applied.
 - **Small test sets.** The unseen-source sets have 100 prompts each, so one prompt is one percentage point.
 - **Three small models, one machine.** Results on other models, or on CUDA, may differ.
